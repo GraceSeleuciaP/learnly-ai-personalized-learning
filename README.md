@@ -1,88 +1,35 @@
-# Learnly – AI-Powered Personalized Learning Platform
+# Learnly — SDG 4: Quality Education
 
-**Learnly** is an educational technology project developed under **SDG 4 – Quality Education**. It aims to make learning more accessible and structured through personalized study plans and an AI-powered chatbot tutor.
+Learnly is a responsive learning-support prototype. It creates a seven-day study roadmap from a learner's subject, level, goal and available daily time. Its tutor endpoint can call the Hugging Face Inference API when configured.
 
-## Problem Statement
+## Technology stack
+- Front end: HTML5, CSS3, JavaScript
+- Back end: Node.js and Express
+- AI/NLP: Hugging Face Inference API (requires your own token and an available model)
+- Database: MongoDB/Mongoose (optional)
 
-Every learner has different learning needs, goals, and learning speeds. A lack of structured guidance and personalized learning support can make independent learning challenging.
+## Run locally
+1. Install Node.js 18+ (Node 20 LTS recommended).
+2. Open this folder in VS Code and open a terminal here.
+3. Run `npm install`.
+4. Copy `.env.example` to `.env`.
+5. Add your Hugging Face token to `HUGGINGFACE_API_TOKEN` in `.env`.
+6. Run `npm start`, then visit `http://localhost:3000`.
+7. Without a token, the app clearly runs in demo mode. With a valid token and accessible model, test the live AI tutor.
 
-## Proposed Solution
+## Hugging Face setup
+Create/manage a token at https://huggingface.co/settings/tokens. Keep it private in `.env`; never paste it into browser JavaScript, screenshots or GitHub. Restart the server after changing `.env`. The selected model/provider availability and account permissions may affect inference.
 
-Learnly provides a personalized learning experience by allowing users to:
+## Optional MongoDB
+Add your connection string to `MONGODB_URI` in `.env`. Study-plan records are saved only when MongoDB connects successfully.
 
-- Generate customized 7-day study plans.
-- Set their subject, current learning level, and study goal.
-- Choose their available daily study time.
-- Interact with a chatbot tutor for learning assistance.
-- Follow a structured approach to self-paced learning.
+## API
+- `GET /api/status` — server, database and AI configuration.
+- `POST /api/plan` — generates a 7-day plan.
+- `POST /api/chat` — Hugging Face response if configured; otherwise explicit demo response.
 
-## Key Features
+## Important status note
+The AI integration is implemented in the server code but is **not active until you add a valid Hugging Face token and successfully test a response**. MongoDB is also optional. Do not claim either service is connected without evidence.
 
-- **Personalized Study Planner:** Creates a 7-day learning roadmap based on user inputs.
-- **Chatbot Tutor:** Provides learning assistance through an interactive chat interface.
-- **Responsive Interface:** Designed to work across different screen sizes.
-- **AI Integration:** Supports Hugging Face model integration when configured with an API token.
-- **Demo Mode:** Provides fallback tutor responses when live AI integration is not configured.
-
-## Technology Stack
-
-- Frontend: HTML5, CSS3, JavaScript
-- Backend: Node.js, Express.js
-- AI Integration: Hugging Face Inference API
-- Database: MongoDB (optional configuration)
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js and npm installed
-- Visual Studio Code or another code editor
-
-### Installation
-
-1. Clone the repository:
-
-   `git clone YOUR_GITHUB_REPOSITORY_URL`
-
-2. Open the project folder in your terminal.
-
-3. Install dependencies:
-
-   `npm install`
-
-4. Start the application:
-
-   `npm start`
-
-5. Open your browser and visit:
-
-   `http://localhost:3000`
-
-### AI Configuration
-
-To enable live AI responses, configure your Hugging Face API token in a local `.env` file using the provided `.env.example` as a guide.
-
-Never upload your API token or `.env` file to GitHub.
-
-MongoDB is optional and requires a valid connection URI.
-
-## SDG Alignment
-
-**SDG 4 – Quality Education**
-
-Learnly supports the goal of inclusive and equitable quality education by encouraging structured, personalized, and self-paced learning.
-
-## Future Scope
-
-- User authentication and individual learner profiles.
-- Progress tracking and learning analytics.
-- Personalized recommendations based on learner performance.
-- Expanded subject coverage and learning resources.
-- Improved AI tutoring and multilingual support.
-
-## Project Information
-
-- Project: Learnly
-- SDG: 4 – Quality Education
-- Category: AI in Education / EdTech
-- Developed as part of the Lenovo LEAP / Bharat Cares SDG project initiative.
+## GitHub
+Create a public repository and upload the folder contents. Ensure `.env` is not uploaded. Add the repository URL to your capstone report.
